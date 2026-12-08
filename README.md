@@ -4,6 +4,18 @@ One binary, one job: take a video that came out too big and hand back the same v
 
 There is nothing to install to use it, apart from FFmpeg itself. Download the binary, put it next to the video, run it. That is the point of writing it in Go — the program compiles to a single file, and the person running it does not need Python, pip, or any library. The hard work is still done by FFmpeg, which has to be installed separately; Go only drives it, checks the result, and reports what happened.
 
+## Download
+
+Grab the binary for your system from the [Releases page](https://github.com/kelapskelip/video-compress/releases). Each release has five files:
+
+- `video-compress-linux-amd64` — Linux, 64-bit Intel/AMD
+- `video-compress-linux-arm64` — Linux, 64-bit ARM
+- `video-compress-windows-amd64.exe` — Windows, 64-bit Intel/AMD
+- `video-compress-darwin-amd64` — macOS, 64-bit Intel
+- `video-compress-darwin-arm64` — macOS, Apple Silicon
+
+`sha256sums.txt` is in the same release, for checking a download with `sha256sum -c sha256sums.txt`. FFmpeg is still required separately — the binary drives it, it does not replace it. On Linux and macOS, make the file executable first with `chmod +x video-compress-*`.
+
 ## Run it first
 
 ```sh
